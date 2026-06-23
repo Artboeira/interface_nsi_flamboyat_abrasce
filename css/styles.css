@@ -1,0 +1,404 @@
+/* ─────────────────────────────────────────────────────────────────
+   Flamboyant — Mesa Interativa · layout & components
+
+   Vanilla CSS, no build step. Reads only `var(--fl-*)` / `var(--ab-*)`
+   tokens; no inline hex. Each screen owns its own chrome (wordmark,
+   hairlines, voltar); there is no global header/footer.
+
+   Screens: splash · menu (= submenu) · gallery.
+   ─────────────────────────────────────────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ═══ Root scale — 1rem = 1% of viewport height ═══════════════════
+   The layout is sized in rem so it stays proportional to the physical
+   screen height. On a 1080-tall viewport 1rem = 10px, matching the
+   1920×1080 design 1:1; on any other height it scales uniformly. Extra
+   width on wider aspects is absorbed by --fl-pad and centered layouts. */
+:root { font-size: calc(100vh / 108); }
+
+html, body {
+  height: 100%;
+  width: 100%;
+  background: var(--fl-bg);
+  overflow: hidden;
+  font-family: var(--fl-font-display);
+  color: var(--fl-fg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* totem is tap-only — kill text selection, callouts, tap highlight */
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
+img, svg, video { display: block; }
+
+[data-action]:focus-visible,
+button:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+body[data-kiosk] { cursor: none; }
+body[data-kiosk] * { cursor: none !important; }
+
+/* ═══ Stage + screen container (cross-dissolve) ═══════════════════ */
+#stage-frame { position: fixed; inset: 0; }
+
+.screen-root {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background: var(--fl-bg);
+  overflow: hidden;
+}
+
+.screen {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--fl-fade) var(--fl-ease);
+}
+.screen.is-active  { opacity: 1; pointer-events: auto; }
+.screen.is-leaving { opacity: 0; }
+
+/* ═══ Shared: wordmark, pill, footer, star ════════════════════════ */
+.wordmark {
+  font-family: var(--fl-font-wordmark);
+  font-weight: var(--fl-w-wordmark);
+  letter-spacing: var(--fl-track-wordmark);
+  text-transform: uppercase;
+  color: var(--fl-white);
+  line-height: 1;
+}
+
+/* Pill — the only rounded element (AB "tag" rule, 999px). Cream outline,
+   transparent fill, mono-ish caps label. Used for INÍCIO / menu / VOLTAR. */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22rem;
+  height: 5.2rem;
+  padding: 0 3.2rem;
+  font-family: var(--fl-font-label);
+  font-weight: var(--fl-w-regular);
+  font-size: 1.5rem;
+  letter-spacing: var(--fl-track-label);
+  text-transform: uppercase;
+  color: var(--fl-cream);
+  border: 1.5px solid var(--fl-cream);
+  border-radius: var(--ab-radius-pill, 999px);
+  background: transparent;
+  transition: opacity var(--fl-press) var(--fl-ease),
+              transform var(--fl-press) var(--fl-ease);
+}
+.pill:active { opacity: 0.65; transform: scale(0.97); }
+
+/* Footer hairline with VOLTAR anchored bottom-right */
+.foot {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: var(--fl-foot-h);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 var(--fl-pad);
+  z-index: 50;
+}
+.foot__line {
+  position: absolute;
+  left: var(--fl-pad); right: var(--fl-pad);
+  top: 50%;
+  height: 1.5px;
+  background: var(--fl-line);
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.foot .pill { position: relative; z-index: 1; background: var(--fl-bg); }
+
+/* 3D star image — shared element; each screen positions its wrapper.
+   Rotates slowly to give the interface life. The wrapper owns positioning
+   (incl. translateX centering), so spinning the <img> here is independent. */
+@keyframes fl-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+.star-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+  animation: fl-spin 44s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) { .star-img { animation: none; } }
+
+/* ═══ splash ══════════════════════════════════════════════════════
+   Red ground · wordmark + INÍCIO up top · star rising from the bottom.
+   ════════════════════════════════════════════════════════════════ */
+.screen--splash { background: var(--fl-bg-splash); }
+.splash__head {
+  position: absolute;
+  top: 11rem; left: 0; right: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4.8rem;
+}
+.screen--splash .wordmark { font-size: 11vw; }
+.splash__cta { display: flex; }
+.splash__star {
+  /* Big star, centered on the bottom edge — exactly the top HALF shows,
+     the bottom half is clipped off-screen (square asset → bottom = width/2).
+     It keeps spinning down there, as in the PSD. */
+  position: absolute;
+  left: 50%;
+  bottom: -48rem;
+  width: 96rem;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+
+/* ═══ menu / submenu ══════════════════════════════════════════════
+   Burgundy ground · star at top · pill row threaded on a hairline.
+   ════════════════════════════════════════════════════════════════ */
+.screen--menu { background: var(--fl-bg); }
+.menu__star {
+  position: absolute;
+  top: -20rem; left: 50%;
+  width: 74rem; max-width: 80%;
+  transform: translateX(-50%);
+  z-index: 1;
+}
+.menu__body {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 42rem var(--fl-pad) 0;   /* push the rail into the lower third */
+}
+.pill-rail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.8rem;
+  width: min(116rem, 86%);
+}
+.pill-rail__line {
+  flex: 1 1 auto;
+  height: 1.5px;
+  background: var(--fl-line);
+}
+.pill-rail__line--mid { flex: 0 0 6rem; }
+.pill-rail .pill { flex: 0 0 auto; }
+
+/* ═══ gallery ═════════════════════════════════════════════════════
+   Burgundy ground · vertical FLAMBOYANT wordmark on the left · title +
+   hairline · central media frame · gold chevrons · VOLTAR · star peeking
+   from the right edge.
+   ════════════════════════════════════════════════════════════════ */
+.screen--gallery { background: var(--fl-bg); }
+
+.side-wordmark {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 14rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3;
+  pointer-events: none;
+}
+.side-wordmark__text {
+  font-family: var(--fl-font-wordmark);
+  font-weight: var(--fl-w-wordmark);
+  font-size: 12rem;
+  letter-spacing: var(--fl-track-wordmark);
+  text-transform: uppercase;
+  color: var(--fl-white);
+  white-space: nowrap;
+  transform: rotate(-90deg);
+  line-height: 1;
+}
+
+.gallery__star {
+  position: absolute;
+  right: -15rem; top: 26%;
+  width: 42rem;
+  z-index: 4;            /* in front of the media, as in the PSD */
+  pointer-events: none;
+}
+
+.gallery__body {
+  position: absolute;
+  left: 13rem; right: 5rem; top: 0; bottom: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: var(--fl-foot-h);
+}
+.gallery__head {
+  flex: 0 0 auto;
+  padding-top: 5.6rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2.4rem;
+}
+.gallery__title {
+  font-family: var(--fl-font-display);
+  font-weight: var(--fl-w-thin);
+  font-size: 2.6rem;
+  letter-spacing: var(--fl-track-title);
+  text-transform: uppercase;
+  color: var(--fl-cream);
+}
+.gallery__rule {
+  width: 100%;
+  height: 1.5px;
+  background: var(--fl-line);
+}
+
+.media {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3.2rem;
+  padding: 3.2rem 0 0;
+  min-height: 0;
+}
+.media__frame {
+  position: relative;
+  width: 100%;
+  max-width: 132rem;
+  aspect-ratio: 16 / 9;
+  max-height: 100%;
+  background: transparent;   /* no border / white line around media (per PSD) */
+  overflow: hidden;
+}
+.media__stage { position: absolute; inset: 0; }
+.media__slot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 200ms var(--fl-ease);
+}
+.media__slot.is-active  { opacity: 1; }
+.media__slot.is-leaving { opacity: 0; }
+.media__img   { max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.media__video { width: 100%; height: 100%; object-fit: contain; background: var(--fl-ink); }
+
+/* Empty state — gray fill + centered label (mirrors the PSD placeholder) */
+.media__placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--fl-media-gray);
+}
+.media__placeholder-label {
+  font-family: var(--fl-font-label);
+  font-size: 1.4rem;
+  letter-spacing: var(--fl-track-label);
+  text-transform: uppercase;
+  color: var(--fl-ink);
+  opacity: 0.75;
+}
+
+/* Chevron circles below the media, with the index counter between them.
+   Color matches the titles / hairlines (cream) for a homogeneous look. */
+.media__nav {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2.8rem;
+}
+.media-nav {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--fl-cream);
+  padding: 0.8rem;
+  transition: opacity var(--fl-press) var(--fl-ease),
+              transform var(--fl-press) var(--fl-ease);
+}
+.media-nav.is-hidden { visibility: hidden; }
+
+/* Index counter (e.g. 01 / 14) — same color/tracking as the title */
+.media__counter {
+  min-width: 8rem;
+  text-align: center;
+  font-family: var(--fl-font-display);
+  font-weight: var(--fl-w-thin);
+  font-size: 1.8rem;
+  letter-spacing: var(--fl-track-title);
+  color: var(--fl-cream);
+  font-variant-numeric: tabular-nums;
+}
+.media__counter.is-hidden { visibility: hidden; }
+
+/* ═══ Entrance animations ═════════════════════════════════════════
+   On top of the background cross-dissolve (router toggles `.is-active`),
+   each screen's elements enter with a restrained rise + fade and a light
+   stagger. The router rebuilds the screen on every navigation (incl.
+   VOLTAR), so these replay each time. Motion is mechanical per the AB
+   system — no bounce/spring. Star wrappers fade only, to avoid clashing
+   with the star spin / positioning transforms. `both` fill prevents a
+   pre-delay flash. */
+@keyframes fl-rise {
+  from { opacity: 0; transform: translateY(1.8rem); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fl-fade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes fl-slide-left {
+  from { opacity: 0; transform: translateX(-1.8rem); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* splash */
+.screen--splash.is-active .wordmark    { animation: fl-rise 720ms var(--fl-ease) both; }
+.screen--splash.is-active .splash__cta { animation: fl-rise 720ms var(--fl-ease) 180ms both; }
+.screen--splash.is-active .splash__star{ animation: fl-fade 980ms var(--fl-ease) 100ms both; }
+
+/* menu / submenu */
+.screen--menu.is-active .menu__star { animation: fl-fade 980ms var(--fl-ease) both; }
+.screen--menu.is-active .pill-rail  { animation: fl-rise 720ms var(--fl-ease) 180ms both; }
+.screen--menu.is-active .foot       { animation: fl-rise 720ms var(--fl-ease) 300ms both; }
+
+/* gallery */
+.screen--gallery.is-active .side-wordmark { animation: fl-slide-left 820ms var(--fl-ease) both; }
+.screen--gallery.is-active .gallery__head { animation: fl-rise 720ms var(--fl-ease) 140ms both; }
+.screen--gallery.is-active .media         { animation: fl-rise 760ms var(--fl-ease) 240ms both; }
+.screen--gallery.is-active .gallery__star { animation: fl-fade 1040ms var(--fl-ease) 200ms both; }
+.screen--gallery.is-active .foot          { animation: fl-rise 720ms var(--fl-ease) 320ms both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .star-img { animation: none; }
+  .screen.is-active .wordmark,
+  .screen.is-active .splash__cta,
+  .screen.is-active .splash__star,
+  .screen.is-active .menu__star,
+  .screen.is-active .pill-rail,
+  .screen.is-active .side-wordmark,
+  .screen.is-active .gallery__head,
+  .screen.is-active .media,
+  .screen.is-active .gallery__star,
+  .screen.is-active .foot { animation: none; }
+}
+.media-nav:active { opacity: 0.6; transform: scale(0.93); }
+.chevron-circle { width: 4.2rem; height: 4.2rem; }
+.chevron-circle svg { width: 100%; height: 100%; }

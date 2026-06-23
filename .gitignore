@@ -1,0 +1,37 @@
+# ─────────────────────────────────────────────────────────────────
+#  Flamboyant — Mesa Interativa · .gitignore
+# ─────────────────────────────────────────────────────────────────
+
+# Vídeos pesados — transferência por pendrive/HD, NÃO versionados.
+# (videos/.gitkeep é mantido para a pasta existir no repo)
+videos/*
+!videos/.gitkeep
+
+# Arquivos temporários de teste/QA (ex.: página de teste de fonte)
+_fonttest.html
+*.tmp
+/tmp-*/
+
+# Logs e perfis de kiosk gerados em runtime
+*.log
+*kiosk-profile*/
+
+# Sistema operacional
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# Editores
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Dependências (não usadas hoje — vanilla — mas por segurança)
+node_modules/

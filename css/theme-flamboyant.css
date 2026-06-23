@@ -1,0 +1,109 @@
+/* ─────────────────────────────────────────────────────────────────
+   Flamboyant — Mesa Interativa · theme layer
+
+   Sits on top of the Estúdio AB design tokens (`colors_and_type.css`).
+   The studio craft is preserved — display sans for headings, square
+   identity, flat fills (no drop-shadow cards), hairline rules, restrained
+   mechanical motion, no emoji / frosted glass. Pills (999px) are the only
+   rounded element, per the AB "tags" rule.
+
+   What changes is the surface palette: the Flamboyant deep red replaces
+   the AB bone / sage. The two reds (bright splash red, dark burgundy
+   content ground) are both neutrals within the brand, so accents stay
+   isolated against a neutral.
+
+   ⚠ Substitution flags:
+   - The official Flamboyant brand sans was not supplied. Neue Haas
+     Grotesk Display (Linotype trial OTF, via the AB system) stands in —
+     Bold for the wordmark, Thin for titles. Swap when the official family
+     arrives and license before production.
+   - Reds sampled from `mesa-flamboyant-interface_V6.psd`; confirm the
+     content burgundy / chevron gold against the final PSD layers.
+   ─────────────────────────────────────────────────────────────── */
+
+/* ═══ Fonte da marca: Ofelia Display (só o wordmark Flamboyant) ═══════
+   Ofelia é usada SOMENTE no logo/escrita da marca. O texto da interface
+   é Utile (ainda não recebido → Helvetica por enquanto). Arquivos locais
+   em `fonts/ofelia/` (totem offline). ⚠ Versão *Trial* — licenciar antes
+   de produção. Como o wordmark não tem acentos, a Trial serve. */
+@font-face {
+  font-family: 'Ofelia Display'; font-style: normal; font-weight: 200; font-display: swap;
+  src: url('fonts/ofelia/ofelia-display-extralight.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Ofelia Display'; font-style: normal; font-weight: 300; font-display: swap;
+  src: url('fonts/ofelia/ofelia-display-light.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Ofelia Display'; font-style: normal; font-weight: 400; font-display: swap;
+  src: url('fonts/ofelia/ofelia-display-regular.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Ofelia Display'; font-style: normal; font-weight: 500; font-display: swap;
+  src: url('fonts/ofelia/ofelia-display-medium.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Ofelia Display'; font-style: normal; font-weight: 700; font-display: swap;
+  src: url('fonts/ofelia/ofelia-display-bold.otf') format('opentype');
+}
+@font-face {
+  font-family: 'Ofelia Display'; font-style: normal; font-weight: 800; font-display: swap;
+  src: url('fonts/ofelia/ofelia-display-extrabold.otf') format('opentype');
+}
+
+:root {
+  /* ───── Flamboyant surface palette (from the V6 PSD) ─────────────── */
+  --fl-red:          #A0191E;   /* splash ground / primary red          */
+  --fl-red-bright:   #D70007;   /* 3D star highlight / live accent       */
+  --fl-burgundy:     #470E0B;   /* content + menu ground (dark)          */
+  --fl-burgundy-deep:#330907;   /* pressed / recessed                    */
+  --fl-gold:         #B8924E;   /* gallery prev/next chevrons            */
+  --fl-cream:        #F3EEE3;   /* labels / outlines                     */
+  --fl-white:        #FFFFFF;   /* wordmark                              */
+  --fl-media-gray:   #9C9C9C;   /* empty media placeholder fill          */
+  --fl-ink:          #1A0605;   /* placeholder chip / dark text          */
+
+  /* ───── Semantic roles ───────────────────────────────────────────── */
+  --fl-bg:           var(--fl-burgundy);   /* default screen ground      */
+  --fl-bg-splash:    var(--fl-red);        /* splash ground              */
+  --fl-fg:           var(--fl-cream);      /* default foreground         */
+
+  --fl-line:         rgba(243, 238, 227, 0.55);  /* hairlines on dark    */
+  --fl-line-soft:    rgba(243, 238, 227, 0.28);  /* faint separators     */
+
+  /* ───── Typography ───────────────────────────────────────────────────
+     Dois papéis:
+       • WORDMARK (logo/escrita da marca "Flamboyant") → Ofelia Display.
+         Sem acento → renderiza perfeito mesmo na Trial.
+       • TEXTO (títulos, labels, índice) → Utile. Ainda NÃO recebido →
+         usar Helvetica por enquanto.
+     ⚠ A Ofelia recebida é *Trial* (acentos/pontuação em branco), por isso
+     fica restrita ao wordmark, que não tem acentos.
+     QUANDO CHEGAR A UTILE: adicionar os @font-face da Utile e pôr 'Utile'
+     como primeira família em --fl-font-display e --fl-font-label. */
+  --fl-font-wordmark: 'Ofelia Display', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --fl-font-display:  'Helvetica Neue', Helvetica, Arial, sans-serif;  /* → 'Utile' quando chegar */
+  --fl-font-label:    'Helvetica Neue', Helvetica, Arial, sans-serif;  /* → 'Utile' quando chegar */
+
+  --fl-w-thin:     300;  /* category titles / counter */
+  --fl-w-light:    300;
+  --fl-w-regular:  400;  /* button labels             */
+  --fl-w-bold:     700;
+  --fl-w-wordmark: 500;  /* FLAMBOYANT wordmark — Ofelia Display Medium */
+
+  --fl-track-wordmark: 0.01em;
+  --fl-track-title:    0.18em;
+  --fl-track-label:    0.22em;
+
+  /* ───── Totem geometry — viewport-fluid, designed at 1920 × 1080 ─────
+     Rem scale = 1% of viewport height (see :root in styles.css), so these
+     tokens look identical at 1080-tall viewports and scale proportionally
+     elsewhere. The table runs Full HD 16:9 (TOUK WT55UH). */
+  --fl-pad:      clamp(6rem, 3.33vw, 12rem);   /* page margin (adaptive) */
+  --fl-foot-h:   10rem;                         /* footer area            */
+
+  /* ───── Motion (mirrors AB; named locally for the app) ────────────── */
+  --fl-ease:   var(--ab-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  --fl-fade:   300ms;   /* cross-dissolve between screens */
+  --fl-press:  140ms;
+}

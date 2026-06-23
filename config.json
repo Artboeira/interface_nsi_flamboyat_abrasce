@@ -1,0 +1,238 @@
+{
+  "title": "Flamboyant — Mesa Interativa",
+  "idleTimeoutMs": 420000,
+  "brand": {
+    "name": "FLAMBOYANT",
+    "star": "assets/brand/star.png"
+  },
+  "menu": [
+    {
+      "id": "videos",
+      "label": "Vídeos",
+      "type": "gallery",
+      "assets": [
+        {
+          "src": "videos/acesso-shopping-01.mp4",
+          "title": "Acesso Shopping"
+        },
+        {
+          "src": "videos/acesso-shopping-02.mp4",
+          "title": "Acesso Shopping"
+        },
+        {
+          "src": "videos/acesso-shopping-03.mp4",
+          "title": "Acesso Shopping"
+        },
+        {
+          "src": "videos/acesso-shopping-04.mp4",
+          "title": "Acesso Shopping"
+        },
+        {
+          "src": "videos/acesso-shopping-05.mp4",
+          "title": "Acesso Shopping"
+        },
+        {
+          "src": "videos/espelho-d-agua-1.mp4",
+          "title": "Espelho D água"
+        },
+        {
+          "src": "videos/fotomontagem.mp4",
+          "title": "Fotomontagem"
+        },
+        {
+          "src": "videos/highline-01.mp4",
+          "title": "Highline"
+        },
+        {
+          "src": "videos/highline-02.mp4",
+          "title": "Highline"
+        },
+        {
+          "src": "videos/masterplan-0.mp4",
+          "title": "MASTERPLAN"
+        },
+        {
+          "src": "videos/masterplan-1.mp4",
+          "title": "MASTERPLAN"
+        },
+        {
+          "src": "videos/masterplan-3.mp4",
+          "title": "MASTERPLAN"
+        },
+        {
+          "src": "videos/masterplan-4.mp4",
+          "title": "MASTERPLAN"
+        },
+        {
+          "src": "videos/praca-linear-02.mp4",
+          "title": "Praça Linear"
+        },
+        {
+          "src": "videos/praca-linear.mp4",
+          "title": "Praça Linear"
+        },
+        {
+          "src": "videos/praca-molhada-01.mp4",
+          "title": "Praça Molhada"
+        },
+        {
+          "src": "videos/praca-molhada-02.mp4",
+          "title": "Praça Molhada"
+        },
+        {
+          "src": "videos/praca-molhada-03.mp4",
+          "title": "Praça Molhada"
+        },
+        {
+          "src": "videos/praca-museu-01.mp4",
+          "title": "Praça Museu"
+        },
+        {
+          "src": "videos/praca-museu-02.mp4",
+          "title": "Praça Museu"
+        },
+        {
+          "src": "videos/rooftop-01.mp4",
+          "title": "Rooftop"
+        },
+        {
+          "src": "videos/rooftop-02.mp4",
+          "title": "Rooftop"
+        }
+      ]
+    },
+    {
+      "id": "fotos",
+      "label": "Fotos",
+      "type": "submenu",
+      "items": [
+        {
+          "id": "plantas",
+          "label": "Plantas",
+          "type": "gallery",
+          "assets": [
+            {
+              "src": "assets/content/fotos/plantas/planta-baixa-l0s2-leste.png",
+              "title": "PLANTA BAIXA L0S2 LESTE"
+            },
+            {
+              "src": "assets/content/fotos/plantas/planta-baixa-l1s1-leste.png",
+              "title": "PLANTA BAIXA L1S1 LESTE"
+            },
+            {
+              "src": "assets/content/fotos/plantas/planta-baixa-l2-expansao-garden.png",
+              "title": "PLANTA BAIXA L2 EXPANSÃO GARDEN"
+            },
+            {
+              "src": "assets/content/fotos/plantas/planta-baixa-l3.png",
+              "title": "PLANTA BAIXA L3"
+            },
+            {
+              "src": "assets/content/fotos/plantas/planta-baixa-l4.png",
+              "title": "PLANTA BAIXA L4"
+            },
+            {
+              "src": "assets/content/fotos/plantas/planta-baixa-s1s3-leste.png",
+              "title": "PLANTA BAIXA S1S3 LESTE"
+            }
+          ]
+        },
+        {
+          "id": "perspectivas",
+          "label": "Perspectivas",
+          "type": "gallery",
+          "assets": [
+            {
+              "src": "assets/content/fotos/perspectivas/acesso-shopping-1.png",
+              "title": "Acesso Shopping"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/acesso-shopping-2.png",
+              "title": "Acesso Shopping"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/acesso-shopping-3.png",
+              "title": "Acesso Shopping"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/acesso-shopping-4.png",
+              "title": "Acesso Shopping"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/acesso-shopping.png",
+              "title": "Acesso Shopping"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/espelho-d-agua.png",
+              "title": "Espelho D água"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/fotomontagem.png",
+              "title": "Fotomontagem"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/highline-1.png",
+              "title": "Highline"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/highline-2.png",
+              "title": "Highline"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/masterplan-1.png",
+              "title": "Masterplan"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/masterplan-2.png",
+              "title": "Masterplan"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/masterplan-3.png",
+              "title": "Masterplan"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/masterplan.png",
+              "title": "Masterplan"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/praca-molhada-1.png",
+              "title": "Praça Molhada"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/praca-molhada-2.png",
+              "title": "Praça Molhada"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/praca-molhada-3.png",
+              "title": "Praça Molhada"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/praca-molhada-4.png",
+              "title": "Praça Molhada"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/praca-molhada.png",
+              "title": "Praça Molhada"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/praca-museu-1.png",
+              "title": "Praça Museu"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/praca-museu.png",
+              "title": "Praça Museu"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/rooftop-1.png",
+              "title": "Rooftop"
+            },
+            {
+              "src": "assets/content/fotos/perspectivas/rooftop.png",
+              "title": "Rooftop"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
